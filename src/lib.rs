@@ -36,7 +36,7 @@ mod tests {
         num: u64,
     }
 
-    impl const Refined for NotZero {
+    const impl Refined for NotZero {
         type Input = u64;
 
         fn new(input: Self::Input) -> Self {
@@ -48,7 +48,7 @@ mod tests {
         }
     }
 
-    impl const From<NotZero> for u64 {
+    const impl From<NotZero> for u64 {
         fn from(value: NotZero) -> Self {
             value.num
         }
@@ -59,7 +59,7 @@ mod tests {
         num: u64,
     }
 
-    impl const Refined for AboveTen {
+    const impl Refined for AboveTen {
         type Input = u64;
 
         fn new(input: Self::Input) -> Self {
@@ -82,7 +82,7 @@ mod tests {
         ptr: *const T,
     }
 
-    impl<T> const Refined for NotNull<T> {
+    const impl<T> Refined for NotNull<T> {
         type Input = *const T;
 
         fn new(input: <Self as Refined>::Input) -> Self {
@@ -105,7 +105,7 @@ mod tests {
         string: String,
     }
 
-    impl const Refined for Len10 {
+    const impl Refined for Len10 {
         type Input = String;
 
         fn new(input: Self::Input) -> Self {
